@@ -1,0 +1,16 @@
+name: Suggest a feature
+description: Propose a use case for IoTMeter
+title: "[Feature] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What would you like to do?
+      description: Identify the product and describe your use case. Omit keys and personal information.
+    validations:
+      required: true
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: How would it work in Home Assistant?
+      description: Mention the entity, automation or dashboard interaction you have in mind.

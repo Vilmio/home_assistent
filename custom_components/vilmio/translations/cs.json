@@ -1,0 +1,323 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "abort": {
+      "already_configured": "Zařízení už je přidané",
+      "already_in_progress": "Přidání zařízení už probíhá",
+      "cannot_connect": "Zařízení neodpovídá",
+      "different_device": "Na této adrese je jiné zařízení",
+      "reauth_successful": "Nový klíč funguje",
+      "reconfigure_successful": "Uloženo"
+    },
+    "error": {
+      "cannot_connect": "Zařízení Vilmio neodpovídá nebo nevrátilo platná data.",
+      "invalid_auth": "Klíč chybí nebo neplatí",
+      "unknown": "Neočekávaná chyba",
+      "invalid_host": "Vyberte zařízení nebo zadejte místní IPv4 adresu.",
+      "different_device": "Na této adrese je jiné zařízení",
+      "invalid_role": "Vyberte, co měřič měří.",
+      "invalid_parent": "Pro měření spotřebiče potřebujete jiný aktivní IoTMeter nastavený pro celý objekt.",
+      "has_children": "Nejprve přesuňte podružné měřiče přiřazené k tomuto měřiči.",
+      "invalid_label": "Zadejte název na jednom řádku, nejvýše 40 znaků."
+    },
+    "step": {
+      "user": {
+        "title": "Přidat zařízení Vilmio",
+        "description": "Podporované modely jsou EVSE HLC, IoTMeter a PVRouter. Pokud zařízení v seznamu chybí, zadejte jeho IP adresu.",
+        "data": {
+          "device": "Nalezená zařízení",
+          "host": "IP adresa"
+        },
+        "data_description": {
+          "host": "Ruční zadání má přednost před výběrem ze seznamu."
+        }
+      },
+      "reconfigure": {
+        "title": "Upravit připojení",
+        "description": "U EVSE prázdné pole ponechá stávající klíč.",
+        "data": {
+          "host": "IP adresa",
+          "api_key": "Klíč"
+        }
+      },
+      "reauth_confirm": {
+        "title": "{name}",
+        "description": "Stanice klíč už nepřijímá. Zadejte nový.",
+        "data": {
+          "api_key": "Klíč"
+        },
+        "data_description": {
+          "api_key": "Klíč vytvoříte v aplikaci v části Nastavení → Pro technika → Klíč pro jiné systémy. U stanice bez hesla nechte pole prázdné."
+        }
+      },
+      "confirm": {
+        "title": "{name}",
+        "description": "Potvrďte přidání zařízení {name} na adrese {host}.",
+        "data": {
+          "api_key": "Klíč",
+          "meter_role": "Co měřič měří",
+          "parent_meter": "Hlavní měřič objektu",
+          "meter_label": "Vlastní název"
+        },
+        "data_description": {
+          "api_key": "Klíč vytvoříte v aplikaci v části Nastavení → Pro technika → Klíč pro jiné systémy. U stanice bez hesla nechte pole prázdné.",
+          "meter_role": "Zvolte celý objekt nebo spotřebič, který tento měřič sleduje.",
+          "parent_meter": "U spotřebiče vyberte hlavní měřič. Spotřeba spotřebiče se do součtu nepřičte podruhé.",
+          "meter_label": "Nepovinný název pro společný panel, nejvýše 40 znaků."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "vehicle_connected": {
+        "name": "Auto připojeno"
+      },
+      "meter_ac_in": {
+        "name": "Vstup HDO"
+      },
+      "meter_relay": {
+        "name": "Relé"
+      }
+    },
+    "number": {
+      "manual_current": {
+        "name": "Ruční proud"
+      },
+      "polling_interval": {
+        "name": "Interval načítání dat"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Režim",
+        "state": {
+          "eco": "ECO",
+          "fast": "FAST",
+          "manual": "Ručně",
+          "plan": "Podle odjezdu"
+        }
+      }
+    },
+    "switch": {
+      "charging_allowed": {
+        "name": "Nabíjení povoleno"
+      }
+    },
+    "sensor": {
+      "state": {
+        "name": "Stav",
+        "state": {
+          "free": "Volno",
+          "connected": "Auto připojeno",
+          "authorization": "Čeká na autorizaci",
+          "ready": "Připraveno",
+          "charging": "Nabíjí",
+          "paused": "Pozastaveno",
+          "stopping": "Ukončuje se",
+          "fault": "Porucha"
+        }
+      },
+      "reason": {
+        "name": "Důvod",
+        "state": {
+          "offline": "Řídicí jednotka neodpovídá",
+          "rcd": "Vybavil proudový chránič",
+          "off": "Stanice je vypnutá v Nastavení",
+          "module": "Nabíjecí modul neodpovídá",
+          "fault": "Stanice hlásí poruchu, viz Diagnostika",
+          "no_car": "Pro nabíjení připojte auto",
+          "restarting": "Znovu navazuji spojení s autem, kabel nechte zapojený",
+          "recovery": "Zotavení po poruše",
+          "stopped": "Zastaveno uživatelem",
+          "ocpp_auth": "Čeká na autorizaci serverem OCPP",
+          "ocpp_stopped": "Zastaveno serverem OCPP",
+          "ocpp_off": "Server OCPP stanici vypnul",
+          "auth": "Čeká na autorizaci kartou nebo v aplikaci",
+          "car_target": "Auto nabito na zvolenou hodnotu, nabíjení pozastaveno",
+          "watchdog": "Výpadek řízení, snížený proud",
+          "rs485_conflict": "Zkontrolujte nastavení řízení přes RS485",
+          "autosave": "Regulace stojí: v Nastavení vypněte „Pamatovat nastavený proud“",
+          "meter_wait": "Čeká na IoTMeter",
+          "meter_zero": "IoTMeter teď nepovoluje žádný proud",
+          "meter_off": "Nabíjení je v IoTMeteru vypnuté",
+          "meter_lost": "Bez dat z IoTMeteru, nabíjí náhradním proudem",
+          "switching": "Mění se režim",
+          "starting": "Zahajuje se nabíjení",
+          "ocpp_zero": "Server OCPP teď nepovoluje žádný proud",
+          "home_low": "Domácí baterie na minimu, čeká se na její dobití",
+          "no_source": "ECO potřebuje střídač, nebo HDO zapnuté v Nastavení",
+          "hdo_wait": "Čeká na nízký tarif (HDO)",
+          "lim_hdo": "Nízký tarif, nabíjí se",
+          "no_data": "Chybí data ze střídače, nenabíjí se",
+          "plan_wait": "Čeká na začátek, ať je do odjezdu hotovo",
+          "plan_done": "Zadaná energie je dobitá",
+          "eco_wait": "Čeká na dostatek přebytků z FVE",
+          "grid_wait": "Dům odebírá moc na hlavní jistič",
+          "manual_zero": "Ruční proud je nastavený na 0 A",
+          "below_min": "Proud nestačí, nabíjí se od 6 A",
+          "car_paused": "Auto pozastavilo nabíjení",
+          "ending": "Nabíjení se ukončuje",
+          "car_wait": "Stanice je připravená, čeká na auto",
+          "lim_cable": "Proud omezuje kabel",
+          "lim_meter": "Proud určuje IoTMeter",
+          "lim_ocpp": "Proud omezuje server OCPP",
+          "lim_manual": "Proud nastaven ručně, jistič domu se nehlídá",
+          "lim_car": "Proud omezuje profil auta",
+          "lim_station": "Nabíjí na maximum stanice",
+          "lim_no_data": "Chybí data ze střídače, snížený proud",
+          "lim_eco": "Řídí se přebytky z FVE",
+          "lim_grid": "Co nejvíc podle jističe domu",
+          "charging": "Nabíjí"
+        }
+      },
+      "power": {
+        "name": "Výkon"
+      },
+      "allowed_current": {
+        "name": "Povolený proud"
+      },
+      "session_energy": {
+        "name": "Energie nabíjení"
+      },
+      "total_energy": {
+        "name": "Energie celkem"
+      },
+      "vehicle_soc": {
+        "name": "Baterie auta"
+      },
+      "meter_power": {
+        "name": "Výkon sítě"
+      },
+      "meter_energy_import": {
+        "name": "Odebraná energie"
+      },
+      "meter_energy_export": {
+        "name": "Dodaná energie"
+      },
+      "meter_energy_import_today": {
+        "name": "Odebraná energie dnes"
+      },
+      "meter_energy_export_today": {
+        "name": "Dodaná energie dnes"
+      },
+      "meter_energy_import_yesterday": {
+        "name": "Odebraná energie včera"
+      },
+      "meter_energy_export_yesterday": {
+        "name": "Dodaná energie včera"
+      },
+      "meter_power_l1": {
+        "name": "Výkon sítě L1"
+      },
+      "meter_power_l2": {
+        "name": "Výkon sítě L2"
+      },
+      "meter_power_l3": {
+        "name": "Výkon sítě L3"
+      },
+      "meter_current_l1": {
+        "name": "Proud L1"
+      },
+      "meter_current_l2": {
+        "name": "Proud L2"
+      },
+      "meter_current_l3": {
+        "name": "Proud L3"
+      },
+      "meter_voltage_l1": {
+        "name": "Napětí L1"
+      },
+      "meter_voltage_l2": {
+        "name": "Napětí L2"
+      },
+      "meter_voltage_l3": {
+        "name": "Napětí L3"
+      },
+      "meter_power_factor_l1": {
+        "name": "Účiník L1"
+      },
+      "meter_power_factor_l2": {
+        "name": "Účiník L2"
+      },
+      "meter_power_factor_l3": {
+        "name": "Účiník L3"
+      },
+      "meter_regulation_power": {
+        "name": "Výkon pro regulaci"
+      },
+      "meter_boiler_power": {
+        "name": "Příkon bojleru"
+      },
+      "meter_boiler_current": {
+        "name": "Proud bojleru"
+      },
+      "meter_boiler_energy": {
+        "name": "Spotřeba bojleru"
+      },
+      "meter_boiler_energy_today": {
+        "name": "Spotřeba bojleru dnes"
+      },
+      "meter_inverter_soc": {
+        "name": "Nabití baterie střídače"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Stanice klíč nepřijímá"
+    },
+    "cannot_connect": {
+      "message": "Stanice neodpovídá: {error}"
+    },
+    "command_failed": {
+      "message": "Stanice změnu odmítla: {error}"
+    },
+    "meter_read": {
+      "message": "Zařízení neodpovídá nebo vrátilo neplatné údaje."
+    },
+    "invalid_manual_current": {
+      "message": "Použijte celé ampéry od 6 A do potvrzeného maxima dostupné stanice."
+    },
+    "invalid_polling_interval": {
+      "message": "Zadejte celý počet sekund od {min} do {max}."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Přiřazení měřiče",
+        "description": "Změny se projeví v panelu IoTMeter na všech zařízeních.",
+        "data": {
+          "meter_role": "Co měřič měří",
+          "parent_meter": "Hlavní měřič objektu",
+          "meter_label": "Vlastní název"
+        },
+        "data_description": {
+          "meter_role": "Zvolte celý objekt nebo spotřebič, který tento měřič sleduje.",
+          "parent_meter": "U spotřebiče vyberte hlavní měřič. Spotřeba spotřebiče se do součtu nepřičte podruhé.",
+          "meter_label": "Nepovinný název pro společný panel, nejvýše 40 znaků."
+        }
+      }
+    },
+    "error": {
+      "invalid_role": "Vyberte, co měřič měří.",
+      "invalid_parent": "Pro měření spotřebiče potřebujete jiný aktivní IoTMeter nastavený pro celý objekt.",
+      "has_children": "Nejprve přesuňte podružné měřiče přiřazené k tomuto měřiči.",
+      "invalid_label": "Zadejte název na jednom řádku, nejvýše 40 znaků."
+    },
+    "abort": {
+      "not_meter": "Toto nastavení je dostupné jen pro IoTMeter."
+    }
+  },
+  "selector": {
+    "meter_role": {
+      "options": {
+        "main": "Celý objekt",
+        "pump": "Tepelné čerpadlo",
+        "boiler": "Bojler",
+        "other": "Jiný spotřebič"
+      }
+    }
+  }
+}

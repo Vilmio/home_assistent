@@ -1,12 +1,15 @@
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.6.0  # Aktualizujte na nejnovější verzi
+    rev: v4.6.0
     hooks:
       - id: trailing-whitespace
+        exclude: ^LICENSE$
       - id: end-of-file-fixer
+        exclude: ^LICENSE$
       - id: check-yaml
       - id: check-json
-  - repo: https://github.com/charliermarsh/ruff-pre-commit
-    rev: v0.4.10  # Aktualizujte na nejnovější verzi
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.4.10
     hooks:
       - id: ruff
+      - id: ruff-format

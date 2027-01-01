@@ -1,0 +1,323 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "abort": {
+      "already_configured": "Device already configured",
+      "already_in_progress": "Device setup in progress",
+      "cannot_connect": "Device did not respond",
+      "different_device": "A different device answered at this address",
+      "reauth_successful": "The new key works",
+      "reconfigure_successful": "Saved"
+    },
+    "error": {
+      "cannot_connect": "The Vilmio device did not respond or returned invalid data.",
+      "invalid_auth": "The key is missing or not valid",
+      "unknown": "Unexpected error",
+      "invalid_host": "Select a device or enter a local IPv4 address.",
+      "different_device": "A different device answered at this address",
+      "invalid_role": "Select what this meter measures.",
+      "invalid_parent": "An appliance needs another active IoTMeter configured for the whole building.",
+      "has_children": "Move the submeters assigned to this meter first.",
+      "invalid_label": "Enter a single line of up to 40 characters."
+    },
+    "step": {
+      "user": {
+        "title": "Add a Vilmio device",
+        "description": "Supported models are EVSE HLC, IoTMeter and PVRouter. If your device is missing, enter its IP address.",
+        "data": {
+          "device": "Discovered devices",
+          "host": "IP address"
+        },
+        "data_description": {
+          "host": "A manual address takes precedence over the selection."
+        }
+      },
+      "reconfigure": {
+        "title": "Edit connection",
+        "description": "For EVSE, leave the key blank to keep the current one.",
+        "data": {
+          "host": "IP address",
+          "api_key": "Key"
+        }
+      },
+      "reauth_confirm": {
+        "title": "{name}",
+        "description": "The station does not accept the key any more. Enter a new one.",
+        "data": {
+          "api_key": "Key"
+        },
+        "data_description": {
+          "api_key": "Generate the key in the app under Settings → For technicians → Key for other systems. Leave blank for a station without a password."
+        }
+      },
+      "confirm": {
+        "title": "{name}",
+        "description": "Confirm adding {name} at {host}.",
+        "data": {
+          "api_key": "Key",
+          "meter_role": "What this meter measures",
+          "parent_meter": "Main meter for the building",
+          "meter_label": "Custom name"
+        },
+        "data_description": {
+          "api_key": "Generate the key in the app under Settings → For technicians → Key for other systems. Leave blank for a station without a password.",
+          "meter_role": "Choose the whole building or the appliance monitored by this meter.",
+          "parent_meter": "For an appliance, choose the main meter. The appliance is already included in the total.",
+          "meter_label": "Optional name for the shared panel, up to 40 characters."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "vehicle_connected": {
+        "name": "Car connected"
+      },
+      "meter_ac_in": {
+        "name": "AC input"
+      },
+      "meter_relay": {
+        "name": "Relay"
+      }
+    },
+    "number": {
+      "manual_current": {
+        "name": "Manual current"
+      },
+      "polling_interval": {
+        "name": "Polling interval"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "eco": "ECO",
+          "fast": "FAST",
+          "manual": "Manual",
+          "plan": "By departure"
+        }
+      }
+    },
+    "switch": {
+      "charging_allowed": {
+        "name": "Charging allowed"
+      }
+    },
+    "sensor": {
+      "state": {
+        "name": "State",
+        "state": {
+          "free": "Free",
+          "connected": "Car connected",
+          "authorization": "Waiting for authorization",
+          "ready": "Ready",
+          "charging": "Charging",
+          "paused": "Paused",
+          "stopping": "Stopping",
+          "fault": "Fault"
+        }
+      },
+      "reason": {
+        "name": "Reason",
+        "state": {
+          "offline": "Control unit not responding",
+          "rcd": "Residual current device tripped",
+          "off": "Station is switched off in Settings",
+          "module": "Charging module not responding",
+          "fault": "Station reports a fault, see Diagnostics",
+          "no_car": "Connect a car to charge",
+          "restarting": "Reconnecting to the car, keep the cable plugged in",
+          "recovery": "Recovering from a fault",
+          "stopped": "Stopped by the user",
+          "ocpp_auth": "Waiting for authorization by the OCPP server",
+          "ocpp_stopped": "Stopped by the OCPP server",
+          "ocpp_off": "The OCPP server disabled the station",
+          "auth": "Waiting for authorization by card or in the app",
+          "car_target": "Car charged to its target, charging paused",
+          "watchdog": "Control connection lost, reduced current",
+          "rs485_conflict": "Check the RS485 control settings",
+          "autosave": "Regulation stopped: turn off “Remember set current” in Settings",
+          "meter_wait": "Waiting for IoTMeter",
+          "meter_zero": "IoTMeter allows no current now",
+          "meter_off": "Charging is switched off in IoTMeter",
+          "meter_lost": "No data from IoTMeter, charging at the backup current",
+          "switching": "Changing mode",
+          "starting": "Starting charging",
+          "ocpp_zero": "The OCPP server allows no current now",
+          "home_low": "Home battery at minimum, waiting for it to recharge",
+          "no_source": "ECO needs an inverter, or HDO turned on in Settings",
+          "hdo_wait": "Waiting for the low tariff (HDO)",
+          "lim_hdo": "Low tariff, charging",
+          "no_data": "No data from the inverter, not charging",
+          "plan_wait": "Waiting for the start, to be done by departure",
+          "plan_done": "The requested energy is charged",
+          "eco_wait": "Waiting for enough solar surplus",
+          "grid_wait": "House uses too much for the main breaker",
+          "manual_zero": "Manual current is set to 0 A",
+          "below_min": "Current is too low, charging starts at 6 A",
+          "car_paused": "The car paused charging",
+          "ending": "Charging is ending",
+          "car_wait": "Station is ready, waiting for the car",
+          "lim_cable": "Limited by the cable",
+          "lim_meter": "Current set by IoTMeter",
+          "lim_ocpp": "Limited by the OCPP server",
+          "lim_manual": "Current set manually, house breaker not watched",
+          "lim_car": "Limited by the vehicle profile",
+          "lim_station": "Charging at the station maximum",
+          "lim_no_data": "No data from the inverter, reduced current",
+          "lim_eco": "Following the solar surplus",
+          "lim_grid": "As much as the main breaker allows",
+          "charging": "Charging"
+        }
+      },
+      "power": {
+        "name": "Power"
+      },
+      "allowed_current": {
+        "name": "Allowed current"
+      },
+      "session_energy": {
+        "name": "Session energy"
+      },
+      "total_energy": {
+        "name": "Total energy"
+      },
+      "vehicle_soc": {
+        "name": "Car battery"
+      },
+      "meter_power": {
+        "name": "Grid power"
+      },
+      "meter_energy_import": {
+        "name": "Energy imported"
+      },
+      "meter_energy_export": {
+        "name": "Energy exported"
+      },
+      "meter_energy_import_today": {
+        "name": "Energy imported today"
+      },
+      "meter_energy_export_today": {
+        "name": "Energy exported today"
+      },
+      "meter_energy_import_yesterday": {
+        "name": "Energy imported yesterday"
+      },
+      "meter_energy_export_yesterday": {
+        "name": "Energy exported yesterday"
+      },
+      "meter_power_l1": {
+        "name": "Grid power L1"
+      },
+      "meter_power_l2": {
+        "name": "Grid power L2"
+      },
+      "meter_power_l3": {
+        "name": "Grid power L3"
+      },
+      "meter_current_l1": {
+        "name": "Current L1"
+      },
+      "meter_current_l2": {
+        "name": "Current L2"
+      },
+      "meter_current_l3": {
+        "name": "Current L3"
+      },
+      "meter_voltage_l1": {
+        "name": "Voltage L1"
+      },
+      "meter_voltage_l2": {
+        "name": "Voltage L2"
+      },
+      "meter_voltage_l3": {
+        "name": "Voltage L3"
+      },
+      "meter_power_factor_l1": {
+        "name": "Power factor L1"
+      },
+      "meter_power_factor_l2": {
+        "name": "Power factor L2"
+      },
+      "meter_power_factor_l3": {
+        "name": "Power factor L3"
+      },
+      "meter_regulation_power": {
+        "name": "Regulation power"
+      },
+      "meter_boiler_power": {
+        "name": "Water heater power"
+      },
+      "meter_boiler_current": {
+        "name": "Water heater current"
+      },
+      "meter_boiler_energy": {
+        "name": "Water heater energy"
+      },
+      "meter_boiler_energy_today": {
+        "name": "Water heater energy today"
+      },
+      "meter_inverter_soc": {
+        "name": "Inverter battery level"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "The station does not accept the key"
+    },
+    "cannot_connect": {
+      "message": "The station does not answer: {error}"
+    },
+    "command_failed": {
+      "message": "The station refused the change: {error}"
+    },
+    "meter_read": {
+      "message": "The device did not respond or returned invalid readings."
+    },
+    "invalid_manual_current": {
+      "message": "Use whole amperes from 6 A up to the confirmed maximum of the connected station."
+    },
+    "invalid_polling_interval": {
+      "message": "Enter a whole number of seconds from {min} to {max}."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Meter assignment",
+        "description": "Changes apply to the IoTMeter panel on all devices.",
+        "data": {
+          "meter_role": "What this meter measures",
+          "parent_meter": "Main meter for the building",
+          "meter_label": "Custom name"
+        },
+        "data_description": {
+          "meter_role": "Choose the whole building or the appliance monitored by this meter.",
+          "parent_meter": "For an appliance, choose the main meter. The appliance is already included in the total.",
+          "meter_label": "Optional name for the shared panel, up to 40 characters."
+        }
+      }
+    },
+    "error": {
+      "invalid_role": "Select what this meter measures.",
+      "invalid_parent": "An appliance needs another active IoTMeter configured for the whole building.",
+      "has_children": "Move the submeters assigned to this meter first.",
+      "invalid_label": "Enter a single line of up to 40 characters."
+    },
+    "abort": {
+      "not_meter": "Only IoTMeters support measurement assignments."
+    }
+  },
+  "selector": {
+    "meter_role": {
+      "options": {
+        "main": "Whole building",
+        "pump": "Heat pump",
+        "boiler": "Water heater",
+        "other": "Other appliance"
+      }
+    }
+  }
+}

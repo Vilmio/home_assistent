@@ -1,0 +1,47 @@
+{
+  "domain": "vilmio",
+  "name": "IoTMeter",
+  "after_dependencies": [
+    "frontend",
+    "http",
+    "websocket_api"
+  ],
+  "categories": [
+    "energy.meters_monitoring",
+    "energy.ev_charging",
+    "energy.solar_batteries"
+  ],
+  "codeowners": [
+    "@lipic"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "network"
+  ],
+  "dependencies": [
+    "network"
+  ],
+  "dhcp": [
+    {
+      "hostname": "evse-*"
+    },
+    {
+      "hostname": "wattmeter-*"
+    },
+    {
+      "hostname": "iotmeter-*"
+    },
+    {
+      "hostname": "pv-router-*"
+    }
+  ],
+  "documentation": "https://github.com/Vilmio/home_assistent",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Vilmio/home_assistent/issues",
+  "requirements": [],
+  "version": "0.9.7",
+  "zeroconf": [
+    "_vilmio-evse._tcp.local."
+  ]
+}

@@ -1,0 +1,36 @@
+name: Report a problem
+description: Help reproduce a device, dashboard or setup problem
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not post API keys, passwords, full diagnostics, addresses, serial numbers, vehicle identifiers or private readings.**
+        English and Czech reports are welcome. Never change charging settings just to reproduce a fault.
+  - type: input
+    id: versions
+    attributes:
+      label: Home Assistant version, installation type and IoTMeter version
+      placeholder: "2026.12.4, Container, 0.9.7"
+    validations:
+      required: true
+  - type: checkboxes
+    id: device
+    attributes:
+      label: Affected product
+      options:
+        - label: IoTMeter
+        - label: EVSE HLC
+        - label: PVRouter
+        - label: Dashboard or setup
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware version and browser, if relevant
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the steps, the last working version and any error text with private data removed.
+    validations:
+      required: true

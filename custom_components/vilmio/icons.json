@@ -1,0 +1,38 @@
+{
+  "entity": {
+    "number": {
+      "manual_current": {
+        "default": "mdi:current-ac"
+      },
+      "polling_interval": {
+        "default": "mdi:timer-outline"
+      }
+    },
+    "select": {
+      "mode": {
+        "default": "mdi:tune"
+      }
+    },
+    "switch": {
+      "charging_allowed": {
+        "default": "mdi:ev-plug-type2"
+      }
+    },
+    "sensor": {
+      "state": {
+        "default": "mdi:ev-station"
+      },
+      "reason": {
+        "default": "mdi:information-outline"
+      }
+    },
+    "binary_sensor": {
+      "meter_ac_in": {
+        "default": "mdi:transmission-tower"
+      },
+      "meter_relay": {
+        "default": "mdi:electric-switch"
+      }
+    }
+  }
+}
